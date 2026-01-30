@@ -1,0 +1,60 @@
+import React, { useState } from 'react';
+
+export default function ChatGlass() {
+  const [messages, setMessages] = useState([
+    { id: 1, text: "¡Hola! ¿Qué tal el diseño?", sender: "Alex" },
+    { id: 2, text: "Se ve increíble, muy Apple style.", sender: "Marta" },
+  ]);
+  const [input, setInput] = useState('');
+
+  const sendMessage = (e) => {
+    e.preventDefault();
+    if (!input.trim()) return;
+    setMessages([...messages, { id: Date.now(), text: input, sender: "Tú" }]);
+    setInput('');
+  };
+
+  return (
+    <div className="min-h-screen w-full flex items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 p-4">
+      
+      {/* Contenedor Glassmorphism */}
+      <div className="w-full max-w-md h-[600px] flex flex-col bg-white bg-opacity-10 backdrop-blur-lg border border-white border-opacity-20 rounded-3xl shadow-2xl overflow-hidden">
+        
+        {/* Header */}
+        <div className="p-6 border-b border-white border-opacity-10 bg-white bg-opacity-5">
+          <h1 className="text-white text-xl font-bold tracking-tight">Vercel Chat Room</h1>
+          <p className="text-white text-opacity-60 text-sm">En línea ahora</p>
+        </div>
+
+        {/* Mensajes */}
+        <div className="flex-1 overflow-y-auto p-6 space-y-4">
+          {messages.map((msg) => (
+            <div key={msg.id} className={`flex flex-col ${msg.sender === "Tú" ? "items-end" : "items-start"}`}>
+              <span className="text-xs text-white text-opacity-50 mb-1 ml-1">{msg.sender}</span>
+              <div className={`px-4 py-2 rounded-2xl max-w-[80%] text-white shadow-sm 
+                ${msg.sender === "Tú" 
+                  ? "bg-purple-600 bg-opacity-40 border border-white border-opacity-20" 
+                  : "bg-white bg-opacity-10 border border-white border-opacity-10"}`}>
+                {msg.text}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Input */}
+        <form onSubmit={sendMessage} className="p-4 bg-white bg-opacity-5 border-t border-white border-opacity-10 flex gap-2">
+          <input
+            type="text"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            placeholder="Escribe un mensaje..."
+            className="flex-1 bg-white bg-opacity-10 border border-white border-opacity-20 rounded-xl px-4 py-2 text-white placeholder-white placeholder-opacity-50 focus:outline-none focus:ring-2 focus:ring-purple-400"
+          />
+          <button type="submit" className="bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-4 py-2 rounded-xl transition-all border border-white border-opacity-20">
+            Enviar
+          </button>
+        </form>
+      </div>
+    </div>
+  );
+}
